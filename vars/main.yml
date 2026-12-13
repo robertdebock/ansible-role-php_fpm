@@ -7,9 +7,11 @@ _php_fpm_packages:
   Alpine:
     - php7-fpm
   Suse:
+    - php8-fpm
+  openSUSE Leap-15:
     - php7-fpm
 
-php_fpm_packages: "{{ _php_fpm_packages[ansible_facts['os_family']] | default(_php_fpm_packages['default']) }}"
+php_fpm_packages: "{{ _php_fpm_packages[ansible_facts['distribution'] ~ '-' ~ ansible_facts['distribution_major_version']] | default(_php_fpm_packages[ansible_facts['os_family']] | default(_php_fpm_packages['default'])) }}"
 
 _php_fpm_directory:
   default: /etc
@@ -19,7 +21,9 @@ _php_fpm_directory:
   Debian-12: /etc/php/8.2/fpm
   Debian-13: /etc/php/8.4/fpm
   Fedora: /etc
-  openSUSE Leap: /etc/php7/fpm
+  openSUSE Leap: /etc/php8/fpm
+  openSUSE Leap-15: /etc/php7/fpm
+  openSUSE Tumbleweed: /etc/php8/fpm
   Ubuntu-18: /etc/php/7.2/fpm
   Ubuntu-20: /etc/php/7.4/fpm
   Ubuntu: /etc/php/8.1/fpm
